@@ -1,4 +1,5 @@
 #include <string>
+#include <utility>
 #include "./include/TTTfunctions.h"
 
 void game();
@@ -34,8 +35,9 @@ int main() {
 void game() {
     char board[9];
     char turn = 'X';
-    int row = 0;
-    int column = 0;
+    std::pair<int, int> coords = {0, 0};
+    int &row = coords.first;
+    int &column = coords.second;
     bool valid_input = false;
 
     for (int i=0; i<=8; ++i)
@@ -49,19 +51,19 @@ void game() {
 
         while(!valid_input) {
             if(!(std::cin >> row >> column)) {
-                std::cout << "Invalid Input\n";
+                std::cout << "Invalid Input\n" << std::endl;
                 std::cin.clear();
                 std::cin.ignore();
             }
-            else if (((9 < row) || (row < 1))) {
-                std::cout << "Invalid Row\n";
+            else if (((3 < row) || (row < 1))) {
+                std::cout << "Invalid Row\n" << std::endl;
             }
-            else if ((9 < column) || (column < 1)) {
-                std::cout << "Invalid Column\n";
+            else if ((3 < column) || (column < 1)) {
+                std::cout << "Invalid Column\n" << std::endl;
             }
             else {
                 valid_input = true;
-                makePlay(board, row, column);
+                makePlay(board, coords, turn);
                 row = 0;
                 column = 0;
             }
