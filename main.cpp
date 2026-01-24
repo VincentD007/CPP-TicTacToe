@@ -18,7 +18,7 @@ int main() {
         char input;
 
         game();
-        std::cout << "Play Again?: Y/n" << std::endl;
+        std::cout << "Play Again? (Y/n): " << std::endl;
         std::cin >> input;
 
         if (input == 'n') 

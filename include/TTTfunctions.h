@@ -4,9 +4,9 @@
 typedef char gameboard[9];
 
 
-void resetBoard(gameboard board) {
+void resetBoard(gameboard &board) {
     for (int i=0; i<=8; ++i) {
-        board[i] = ' ';
+        board[i] = '_';
     }
 }
 
@@ -39,12 +39,36 @@ void makePlay(gameboard &board, std::pair<int, int> &coords, char turn) {
 
 int isDraw(gameboard &board) {
 
-    return 0;
+    for (int i=0; i<=8; ++i) {
+        if (board[i] == '_')
+            return 0;
+    }
+
+    return 1;
 }
 
 
 int winner(gameboard &board) {
-    
+    //Verticle
+    for (int i=0; i<=2; ++i) {
+        if (board[i] == '_')
+            continue;
+        if (board[i] == board[i+3] && board[i+3] == board[i+6])
+            return 1;
+    }
+    //Horizontal
+    for (int i=0; i<=6; i+=3) {
+        if (board[i] == '_')
+            continue;
+        if (board[i] == board[i+1] && board[i+1] == board[i+2])
+            return 1;
+    }
+    //Diagonal
+    if (board[0] != '_' and (board[0] == board[4] && board[4] == board[8]))
+        return 1;
+    else if (board[2] != '_' and (board[2] == board[4] && board[4] == board[6]))
+        return 1;
+
     return 0;
 }
 
